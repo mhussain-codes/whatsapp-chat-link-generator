@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Chat Link Generator | Hussain Web Solutions</title>
+<meta name="description" content="Free WhatsApp chat link generator. Create a wa.me click to chat link with a prefilled message for your website, Instagram bio or Google profile. No signup, runs in your browser.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  body{background:linear-gradient(135deg,#071a33 0%,#0a2a52 55%,#0b3b5e 100%);color:#fff;min-height:100vh;padding:28px 16px 48px}
+  .wrap{max-width:880px;margin:0 auto}
+  .brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .logo{font-weight:900;font-size:26px;letter-spacing:.5px}
+  .logo span{color:#22d3ee}
+  .tag{color:#facc15;font-weight:700;font-size:13px;letter-spacing:1.5px}
+  h1{font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:900}
+  h1 em{font-style:normal;color:#25d366}
+  .sub{color:#c7d7ea;margin:14px 0 26px;font-size:17px;line-height:1.55;max-width:640px}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;backdrop-filter:blur(8px)}
+  label{display:block;font-weight:700;font-size:14px;margin:18px 0 8px;color:#e8f2fc}
+  label:first-child{margin-top:0}
+  input,textarea,select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(3,18,36,.65);color:#fff;font-size:16px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:#25d366}
+  .hint{font-size:13px;color:#9db8d2;margin-top:6px}
+  .row{display:grid;grid-template-columns:180px 1fr;gap:14px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .templates{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .templates button{background:rgba(34,211,238,.14);color:#a5f3fc;border:1px solid rgba(34,211,238,.4);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+  .templates button:hover{background:rgba(34,211,238,.28)}
+  .result{margin-top:24px;background:rgba(37,211,102,.1);border:1px dashed rgba(37,211,102,.55);border-radius:14px;padding:18px;display:none}
+  .result.show{display:block}
+  .link{word-break:break-all;font-size:15px;color:#bbf7d0;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn{border:none;cursor:pointer;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none;display:inline-block}
+  .btn-green{background:#25d366;color:#052e16}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .error{color:#fca5a5;font-size:14px;margin-top:10px;display:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+  .mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px}
+  .mini h3{font-size:16px;margin-bottom:8px;color:#7dd3fc}
+  .mini p{font-size:14px;color:#c7d7ea;line-height:1.55}
+  footer{margin-top:34px;text-align:center;color:#8fa9c4;font-size:14px;line-height:1.7}
+  footer a{color:#22d3ee;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">HWS <span>HUSSAIN WEB SOLUTIONS</span></div><div class="tag">BUILD. AUTOMATE. GROW.</div></div>
+  <h1>WhatsApp Chat<br>Link <em>Generator</em></h1>
+  <p class="sub">Turn your business number into a click to chat link with a ready made first message. Put it on your website, Instagram bio, Google profile or QR code, so customers message you in one tap instead of saving your number first.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="code">Country code</label>
+        <select id="code">
+          <option value="92" selected>+92 Pakistan</option>
+          <option value="1">+1 USA / Canada</option>
+          <option value="44">+44 United Kingdom</option>
+          <option value="971">+971 UAE</option>
+          <option value="966">+966 Saudi Arabia</option>
+          <option value="61">+61 Australia</option>
+          <option value="49">+49 Germany</option>
+          <option value="33">+33 France</option>
+          <option value="91">+91 India</option>
+          <option value="880">+880 Bangladesh</option>
+          <option value="">Other (type full number)</option>
+        </select>
+      </div>
+      <div>
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" type="tel" placeholder="300 1234567" autocomplete="off">
+        <div class="hint">Without the leading zero. Example: 3001234567</div>
+      </div>
+    </div>
+
+    <label for="msg">Prefilled message</label>
+    <textarea id="msg" rows="3" placeholder="Hi, I want details about your service.">Hi, I saw your website and I want details about your service.</textarea>
+    <div class="templates">
+      <button type="button" data-t="Hi, I want to book an appointment. Please share available times.">Booking</button>
+      <button type="button" data-t="Hi, I want a price quote. Here is what I need:">Price quote</button>
+      <button type="button" data-t="Hi, I want to order this product. Please confirm price and delivery time.">Product order</button>
+      <button type="button" data-t="Hi, I need help with my order. My order number is:">Order support</button>
+      <button type="button" data-t="Hi, I run an agency and I want white label development support.">Agency partner</button>
+    </div>
+
+    <div class="error" id="error"></div>
+    <div class="result" id="result">
+      <div style="font-weight:800;margin-bottom:8px">Your WhatsApp link</div>
+      <div class="link" id="linkOut"></div>
+      <div class="actions">
+        <button class="btn btn-green" id="copyBtn" type="button">Copy link</button>
+        <a class="btn btn-ghost" id="testBtn" href="#" target="_blank" rel="noopener">Test on WhatsApp</a>
+        <button class="btn btn-ghost" id="htmlBtn" type="button">Copy HTML button code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="mini"><h3>Why a chat link</h3><p>Every extra step loses customers. A wa.me link opens the chat directly, with your message already typed, so the first reply is one tap away.</p></div>
+    <div class="mini"><h3>Where to use it</h3><p>Website contact buttons, Instagram and Facebook bios, Google Business Profile, email signatures, packaging and printed QR codes.</p></div>
+    <div class="mini"><h3>Private by design</h3><p>Everything runs in your browser. No signup, no tracking, and your number is never sent to any server.</p></div>
+  </div>
+
+  <footer>Built by <a href="https://hussain-web-solutions.vercel.app/">Muhammad Hussain Masood</a>, Founder of Hussain Web Solutions.<br>WordPress, Shopify, WooCommerce, SaaS dashboards and AI automation. Build. Automate. Grow.</footer>
+</div>
+<script>
+  var code=document.getElementById('code'),phone=document.getElementById('phone'),msg=document.getElementById('msg'),
+      result=document.getElementById('result'),linkOut=document.getElementById('linkOut'),
+      error=document.getElementById('error'),testBtn=document.getElementById('testBtn'),current='';
+  function digits(s){return s.replace(/\D/g,'');}
+  function build(){
+    var local=digits(phone.value).replace(/^0+/,'');
+    var full=code.value?code.value+local:digits(phone.value);
+    if(!local){result.classList.remove('show');error.style.display='none';return;}
+    if(full.length<8||full.length>15){
+      result.classList.remove('show');
+      error.textContent='Number looks incomplete. Check the country code and digits, then try again.';
+      error.style.display='block';return;
+    }
+    error.style.display='none';
+    current='https://wa.me/'+full+(msg.value.trim()?'?text='+encodeURIComponent(msg.value.trim()):'');
+    linkOut.textContent=current;testBtn.href=current;result.classList.add('show');
+  }
+  [code,phone,msg].forEach(function(el){el.addEventListener('input',build);el.addEventListener('change',build);});
+  document.querySelectorAll('.templates button').forEach(function(b){
+    b.addEventListener('click',function(){msg.value=b.getAttribute('data-t');build();});
+  });
+  function copyText(t,btn){
+    var done=function(){var old=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=old;},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){copyText(current,this);});
+  document.getElementById('htmlBtn').addEventListener('click',function(){
+    copyText('<a href="'+current+'" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#052e16;padding:14px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-family:sans-serif">Chat on WhatsApp</a>',this);
+  });
+  build();
+</script>
+</body>
+</html>
